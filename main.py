@@ -166,11 +166,11 @@ def _solve_one(nv, ne, nums, cur):
         if ws.count(w_first) == ne:
             return w_first * (nv >> 1) * ((nv + 1) >> 1), stop
         if nv == 3:
-            return sum(ws) - min(ws), stop
+            return ws[0] + ws[1] + ws[2] - min(ws), stop
         mat = [[0] * nv for _ in range(nv)]
         for u, v, w in zip(nums[cur:stop:3], nums[cur + 1 : stop : 3], ws):
             mat[u][v] = mat[v][u] = w
-        return _swar_pair_or_indep(mat, list(range(nv)), nv, 1), stop
+        return _swar_pair_or_indep(mat, tuple(range(nv)), nv, 1), stop
 
     mat = [[0] * nv for _ in range(nv)]
     nbr_bits = [0] * nv
@@ -263,9 +263,9 @@ def _run():
     for fname in _io.listdir(_IN_DIR):
         if fname.endswith(".in"):
             fd_in = _io.open(_IN_DIR + "/" + fname, _io.O_RDONLY | _O_BIN)
-            raw = _io.read(fd_in, _io.fstat(fd_in).st_size or (1 << 20))
+            raw = _io.read(fd_in, 65536)
             _io.close(fd_in)
-            nums = [int(tok) for tok in raw.split()]
+            nums = list(map(int, raw.split()))
             t_cnt = nums[0]
             idx = 1
             ans_lines = []
